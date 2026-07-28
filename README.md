@@ -55,9 +55,23 @@ AI coding agents make it easy to build sophisticated software without fully unde
 
 ## Installation
 
+Install the complete BrainMaxxing plugin to get all skills and the interactive BrainMax Canvas:
+
+```bash
+copilot plugin install juliamuiruri4/brainmaxxing
+```
+
+Then start Copilot in the project you want to assess and invoke `/brainmax`.
+
+### Skills-only fallback
+
+Clients without Copilot plugin or Canvas support can install the same quiz skills without the Canvas:
+
 ```bash
 npx skills add juliamuiruri4/brainmaxxing
 ```
+
+Invoke `/brainmax` after installation. The complete quiz flow remains available in chat.
 
 ## Maintaining bundled references
 
@@ -80,9 +94,9 @@ Each installed skill is self-contained. Runtime reference files live inside the 
 
 ## Canvas extension
 
-The optional GitHub Copilot App canvas launches when `/brainmax` publishes its detected domains. Students can select a domain, read each question, submit freeform answers, follow their score, and review the compiled report from the canvas. Answers are relayed into the Copilot session; question generation and rubric scoring remain with the domain skills.
+The BrainMax Canvas is included with the plugin and launches when `/brainmax` publishes its detected domains. Students can select a domain, read each question, submit freeform answers, follow their score, and review the compiled report from the canvas. Answers are relayed into the Copilot session; question generation and rubric scoring remain with the domain skills.
 
-If the host does not open the canvas when `set_domains` is invoked, open BrainMax once from the Copilot App. The current quiz state will then stream into it automatically.
+If the host does not open the canvas when `set_domains` is invoked, open BrainMax once from the Copilot App. The current quiz state will then stream into it automatically. Skills-only installations continue entirely in chat.
 
 ## License
 
