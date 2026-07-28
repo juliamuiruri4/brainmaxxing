@@ -111,6 +111,14 @@ brainmaxxing/
 │   ├── scoring-rubric.md
 │   ├── question-patterns.md
 │   └── detection-heuristics.md
+├── extensions/
+│   ├── extension.mjs
+│   ├── lib/
+│   ├── public/
+│   └── package.json
+├── .github/
+│   └── plugin/
+│       └── plugin.json
 ├── scripts/
 │   └── sync-skill-references.sh
 ├── AGENTS.md
@@ -159,7 +167,7 @@ These files are the canonical authoring sources. Keep bundled copies under each 
 
 ## Canvas extension
 
-The `extensions/brainmax-canvas/` directory contains a GitHub Copilot App canvas extension that provides the interactive dashboard. It renders detected domains as buttons, displays questions, relays freeform answers into chat, tracks quiz progress, displays scores, and compiles the final report. The canvas is optional — all skills work standalone in any agent client.
+The `extensions/` directory contains the GitHub Copilot App canvas extension bundled by `.github/plugin/plugin.json`. It renders detected domains as buttons, displays questions, relays freeform answers into chat, tracks quiz progress, displays scores, and compiles the final report. The canvas is included with the plugin; all skills also work standalone in clients without Canvas support.
 
 ---
 

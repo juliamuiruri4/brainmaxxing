@@ -1,0 +1,39 @@
+{
+  "name": "brainmaxxing",
+  "description": "Codebase-grounded concept-mastery quizzes with an interactive BrainMax Canvas dashboard.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Julia Muiruri",
+    "url": "https://github.com/juliamuiruri4"
+  },
+  "repository": "https://github.com/juliamuiruri4/brainmaxxing",
+  "homepage": "https://github.com/juliamuiruri4/brainmaxxing",
+  "license": "MIT",
+  "keywords": [
+    "assessment",
+    "canvas",
+    "developer-education",
+    "learning",
+    "quiz",
+    "skills-mastery",
+    "software-engineering",
+    "student-developer"
+  ],
+  "logo": "assets/preview.png",
+  "extensions": "extensions",
+  "skills": [
+    "./skills/api-design/",
+    "./skills/brainmax/",
+    "./skills/database-design/",
+    "./skills/devops-and-ci-cd/",
+    "./skills/domain-modeling/",
+    "./skills/error-handling-and-resilience/",
+    "./skills/implementation-patterns/",
+    "./skills/observability/",
+    "./skills/requirements-and-scope/",
+    "./skills/security-fundamentals/",
+    "./skills/system-architecture/",
+    "./skills/testing-strategy/",
+    "./skills/ui-and-frontend/"
+  ]
+}
