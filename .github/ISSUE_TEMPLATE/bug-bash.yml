@@ -1,0 +1,195 @@
+name: BrainMaxxing bug bash
+description: Share results from dogfooding the BrainMaxxing plugin
+title: "[Bug bash]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you begin
+
+        Install the [BrainMaxxing plugin](https://awesome-copilot.github.com/plugin/brainmaxxing/), open a new Copilot session in a project of your choice, and run `/brainmaxxing:brainmax`.
+
+        This is an internal dogfooding exercise. **Track 1 (Copilot App) is currently blocked.**
+
+        For Track 2, test in VS Code or Copilot CLI. Start with Auto, then—if possible—try a versatile model, a lightweight model, and a local BYOK model. You do not need to test every model.
+
+        During each run:
+        1. Confirm Copilot invokes `skill(brainmax)`, analyzes the codebase, and lists detected knowledge areas.
+        2. Select one or more knowledge areas.
+        3. Answer all five questions in each selected area. Try a mix of strong, moderate, and weak answers to assess scoring.
+        4. Use `compile report` or the suggested alternative and review the competency report.
+
+  - type: checkboxes
+    id: clients
+    attributes:
+      label: Copilot client
+      description: Select every client included in this report.
+      options:
+        - label: Copilot App (currently blocked)
+        - label: VS Code
+        - label: Copilot CLI
+    validations:
+      required: true
+
+  - type: input
+    id: project
+    attributes:
+      label: Test project
+      description: What type of project or codebase did you use? Do not include confidential details.
+      placeholder: "For example: TypeScript web app"
+    validations:
+      required: true
+
+  - type: textarea
+    id: model-runs
+    attributes:
+      label: Model runs
+      description: Add one row for each run. Use N/A for categories you did not test.
+      value: |
+        | Client | Model category | Model | Completed flow? | Knowledge areas completed | AI credits used |
+        | --- | --- | --- | --- | ---: | ---: |
+        |  | Auto | Auto |  |  |  |
+        |  | Versatile |  |  |  |  |
+        |  | Lightweight |  |  |  |  |
+        |  | Local (BYOK) |  |  |  |  |
+    validations:
+      required: true
+
+  - type: textarea
+    id: step-performance
+    attributes:
+      label: Performance at each step
+      description: Describe how Copilot performed and note delays or failures at each stage.
+      value: |
+        | Step | What happened? | Delay |
+        | --- | --- | --- |
+        | Skill invocation |  |  |
+        | Codebase analysis |  |  |
+        | Knowledge-area detection |  |  |
+        | Area selection |  |  |
+        | Question generation |  |  |
+        | Answer scoring and feedback |  |  |
+        | Competency report generation |  |  |
+    validations:
+      required: true
+
+  - type: dropdown
+    id: question-accuracy
+    attributes:
+      label: Question accuracy
+      description: How accurate were the generated questions and expected answers?
+      options:
+        - Excellent
+        - Good
+        - Fair
+        - Poor
+        - Unable to assess
+    validations:
+      required: true
+
+  - type: dropdown
+    id: knowledge-areas
+    attributes:
+      label: Knowledge-area detection
+      description: How well did the detected areas represent concepts implemented in the project?
+      options:
+        - Excellent
+        - Good
+        - Fair
+        - Poor
+        - Unable to assess
+    validations:
+      required: true
+
+  - type: dropdown
+    id: grounding
+    attributes:
+      label: Grounding in real code
+      description: How consistently did questions reference specific, relevant code from the project?
+      options:
+        - Excellent
+        - Good
+        - Fair
+        - Poor
+        - Unable to assess
+    validations:
+      required: true
+
+  - type: dropdown
+    id: responsiveness
+    attributes:
+      label: Responsiveness
+      description: How acceptable were the delays throughout the flow?
+      options:
+        - Excellent
+        - Good
+        - Fair
+        - Poor
+        - Unable to assess
+    validations:
+      required: true
+
+  - type: textarea
+    id: experience-details
+    attributes:
+      label: Overall experience
+      description: Explain the ratings above and share anything else that affected the experience.
+      placeholder: "Include observations about question quality, scoring, navigation, clarity, or consistency across models."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: report-usefulness
+    attributes:
+      label: Competency report usefulness
+      description: How useful was the generated report?
+      options:
+        - Extremely useful
+        - Very useful
+        - Somewhat useful
+        - Not very useful
+        - Not useful
+        - Report was not generated
+    validations:
+      required: true
+
+  - type: textarea
+    id: report-feedback
+    attributes:
+      label: Competency report feedback
+      description: What was useful, missing, inaccurate, or unclear in the report?
+      placeholder: "Describe whether the scores and recommendations reflected your answers."
+    validations:
+      required: true
+
+  - type: textarea
+    id: failures
+    attributes:
+      label: What failed?
+      description: Include the step, observed behavior, expected behavior, model, client, and whether the problem was reproducible.
+      placeholder: "Write None if the full flow succeeded."
+    validations:
+      required: true
+
+  - type: textarea
+    id: improvements
+    attributes:
+      label: What would you improve?
+      description: Suggest the changes that would most improve the experience.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Add sanitized screenshots, logs, or other context that may help investigate issues.
+      placeholder: "Drag and drop files here. Remove secrets and confidential information first."
+
+  - type: checkboxes
+    id: safety-check
+    attributes:
+      label: Submission check
+      options:
+        - label: I have removed secrets and confidential information from this report and its attachments.
+          required: true
