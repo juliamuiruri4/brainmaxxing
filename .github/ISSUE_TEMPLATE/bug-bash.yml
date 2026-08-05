@@ -5,19 +5,31 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Before you begin
+        ## What is brainmaxxing?
 
-        Install the [BrainMaxxing plugin](https://awesome-copilot.github.com/plugin/brainmaxxing/), open a new Copilot session in a project of your choice, and run `/brainmaxxing:brainmax`.
+        Brainmaxxing is a plugin that teaches coding agents to quiz students on fundamental software engineering concepts grounded in their actual codebases. This is designed for **early career & student developers** who co-create projects with AI and need to verify their conceptual understanding.
 
-        This is an internal dogfooding exercise. **Track 1 (Copilot App) is currently blocked.**
+        Principle: *AI writes most of your code. With the brainmaxxing plugin, it checks if you get it.*
+        
+        ## Bug Bash Instructions
 
-        For Track 2, test in VS Code or Copilot CLI. Start with Auto, then—if possible—try a versatile model, a lightweight model, and a local BYOK model. You do not need to test every model.
+        On the Copilot App, open **Settings** > **Plugins** > type *brainmaxxing* on the search bar > then **Install* from the awesome-copilot marketplace.
+
+        **Track 1: Test in VS Code or Copilot CLI.**
+
+        Guidance on model selection: Start with **Auto**, then if possible, also try a versatile model (e.g **GPT-5.6-Terra**), a lightweight model (e.g **GPT-5.6-Luna**), and a local BYOK model. *You do not need to test every model to participate.*
+        
+        In your project of choice, open a new Copilot session (VS Code chat or Copilot CLI), and run `/brainmaxxing:brainmax`
 
         During each run:
-        1. Confirm Copilot invokes `skill(brainmax)`, analyzes the codebase, and lists detected knowledge areas.
-        2. Select one or more knowledge areas.
-        3. Answer all five questions in each selected area. Try a mix of strong, moderate, and weak answers to assess scoring.
-        4. Use `compile report` or the suggested alternative and review the competency report.
+        1. Confirm Copilot invokes `skill(brainmax)`, analyzes your codebase, and lists detected knowledge areas.
+        2. Select one or more knowledge areas. *(One at a time)*
+        3. Answer all five questions in each selected area. Try a mix of strong, moderate and weak answers to assess scoring.
+        4. Once done, use `compile report` or the suggested alternative and review the competency report.
+        
+        **Track 2 (Copilot App) is currently blocked.**
+
+        [BrainMaxxing plugin on Awesome-Copilot](https://awesome-copilot.github.com/plugin/brainmaxxing/)
 
   - type: checkboxes
     id: clients
@@ -38,20 +50,20 @@ body:
       description: What type of project or codebase did you use? Do not include confidential details.
       placeholder: "For example: TypeScript web app"
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: model-runs
     attributes:
       label: Model runs
-      description: Add one row for each run. Use N/A for categories you did not test.
+      description: Add one row for each run. Use N/A for categories you did not test and -byok suffix for local model used.
       value: |
-        | Client | Model category | Model | Completed flow? | Knowledge areas completed | AI credits used |
-        | --- | --- | --- | --- | ---: | ---: |
-        |  | Auto | Auto |  |  |  |
-        |  | Versatile |  |  |  |  |
-        |  | Lightweight |  |  |  |  |
-        |  | Local (BYOK) |  |  |  |  |
+        | Client | Model | Completed flow? (Yes/ No) | No. of knowledge areas completed | AI credits used |
+        | --- | --- | --- | ---: | ---: |
+        |  | Auto |  |  |  |
+        |  |  |  |  |  |
+        |  |  |  |  |  |
+        |  |  |  |  |  |
     validations:
       required: true
 
@@ -66,7 +78,7 @@ body:
         | Skill invocation |  |  |
         | Codebase analysis |  |  |
         | Knowledge-area detection |  |  |
-        | Area selection |  |  |
+        | Adherance to selected area |  |  |
         | Question generation |  |  |
         | Answer scoring and feedback |  |  |
         | Competency report generation |  |  |
@@ -160,7 +172,7 @@ body:
       description: What was useful, missing, inaccurate, or unclear in the report?
       placeholder: "Describe whether the scores and recommendations reflected your answers."
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: failures
@@ -178,13 +190,6 @@ body:
       description: Suggest the changes that would most improve the experience.
     validations:
       required: true
-
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Additional evidence
-      description: Add sanitized screenshots, logs, or other context that may help investigate issues.
-      placeholder: "Drag and drop files here. Remove secrets and confidential information first."
 
   - type: checkboxes
     id: safety-check
