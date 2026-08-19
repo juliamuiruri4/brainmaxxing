@@ -5,17 +5,21 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## What is brainmaxxing?
+        # What is brainmaxxing?
 
         Brainmaxxing is a plugin that teaches coding agents to quiz students on fundamental software engineering concepts grounded in their actual codebases. This is designed for **early career & student developers** who co-create projects with AI and need to verify their conceptual understanding.
 
         Principle: *AI writes most of your code. With the brainmaxxing plugin, it checks if you get it.*
         
-        ## Bug Bash Instructions
+        # Bug Bash Instructions
 
-        On the Copilot App, open **Settings** > **Plugins** > type *brainmaxxing* on the search bar > then **Install* from the awesome-copilot marketplace.
+        Tip: Fill out this issue as you test the plugin at each step.
 
-        **Track 1: Test in VS Code or Copilot CLI.**
+        ## Installation
+        - GitHub Copilot CLI: `copilot plugin install brainmaxxing@awesome-copilot` or `/plugin install brainmaxxing@awesome-copilot`
+        - Copilot App: Open **Settings** > **Plugins** > type *brainmaxxing* on the search bar > then **Install** from the awesome-copilot marketplace.
+
+        ## Track 1: Test in VS Code or Copilot CLI.
 
         Guidance on model selection: Start with **Auto**, then if possible, also try a versatile model (e.g **GPT-5.6-Terra**), a lightweight model (e.g **GPT-5.6-Luna**), and a local BYOK model. *You do not need to test every model to participate.*
         
@@ -27,7 +31,7 @@ body:
         3. Answer all five questions in each selected area. Try a mix of strong, moderate and weak answers to assess scoring.
         4. Once done, use `compile report` or the suggested alternative and review the competency report.
         
-        **Track 2 (Copilot App) is currently blocked.**
+        ## Track 2 (Copilot App) is currently blocked and under investigation.
 
         [BrainMaxxing plugin on Awesome-Copilot](https://awesome-copilot.github.com/plugin/brainmaxxing/)
 
@@ -35,9 +39,8 @@ body:
     id: clients
     attributes:
       label: Copilot client
-      description: Select every client included in this report.
       options:
-        - label: Copilot App (currently blocked)
+        - label: Copilot App (currently blocked and under investigation)
         - label: VS Code
         - label: Copilot CLI
     validations:
@@ -47,7 +50,7 @@ body:
     id: project
     attributes:
       label: Test project
-      description: What type of project or codebase did you use? Do not include confidential details.
+      description: What type of project or codebase did you use?
       placeholder: "For example: TypeScript web app"
     validations:
       required: false
@@ -55,22 +58,22 @@ body:
   - type: textarea
     id: model-runs
     attributes:
-      label: Model runs
-      description: Add one row for each run. Use N/A for categories you did not test and -byok suffix for local model used.
+      label: Workflow runs
+      description: Add one row for each run. Use -byok suffix for local model used, and indicate selected model for Auto option.
       value: |
-        | Client | Model | Completed flow? (Yes/ No) | No. of knowledge areas completed | AI credits used |
-        | --- | --- | --- | ---: | ---: |
-        |  | Auto |  |  |  |
-        |  |  |  |  |  |
-        |  |  |  |  |  |
-        |  |  |  |  |  |
+        | Model | Completed flow? (Yes/ No) | No. of knowledge areas completed | AI credits used |
+        | --- | --- | ---: | ---: |
+        | Auto |  |  |  |
+        |  |  |  |  |
+        |  |  |  |  |
+        |  |  |  |  |
     validations:
       required: true
 
   - type: textarea
     id: step-performance
     attributes:
-      label: Performance at each step
+      label: Notes on performance at each step
       description: Describe how Copilot performed and note delays or failures at each stage.
       value: |
         | Step | What happened? | Delay |
@@ -142,34 +145,10 @@ body:
       required: true
 
   - type: textarea
-    id: experience-details
-    attributes:
-      label: Overall experience
-      description: Explain the ratings above and share anything else that affected the experience.
-      placeholder: "Include observations about question quality, scoring, navigation, clarity, or consistency across models."
-    validations:
-      required: true
-
-  - type: dropdown
-    id: report-usefulness
-    attributes:
-      label: Competency report usefulness
-      description: How useful was the generated report?
-      options:
-        - Extremely useful
-        - Very useful
-        - Somewhat useful
-        - Not very useful
-        - Not useful
-        - Report was not generated
-    validations:
-      required: true
-
-  - type: textarea
     id: report-feedback
     attributes:
       label: Competency report feedback
-      description: What was useful, missing, inaccurate, or unclear in the report?
+      description: How useful was the generated report? What was missing, inaccurate, or unclear in the report?
       placeholder: "Describe whether the scores and recommendations reflected your answers."
     validations:
       required: false
@@ -178,23 +157,14 @@ body:
     id: failures
     attributes:
       label: What failed?
-      description: Include the step, observed behavior, expected behavior, model, client, and whether the problem was reproducible.
-      placeholder: "Write None if the full flow succeeded."
+      description: Include the step, observed behavior and expected behavior.
+      placeholder: "N/A if the full flow succeeded."
     validations:
       required: true
 
   - type: textarea
-    id: improvements
+    id: experience-details
     attributes:
-      label: What would you improve?
-      description: Suggest the changes that would most improve the experience.
+      label: Overall experience, additional thoughts and improvements
     validations:
-      required: true
-
-  - type: checkboxes
-    id: safety-check
-    attributes:
-      label: Submission check
-      options:
-        - label: I have removed secrets and confidential information from this report and its attachments.
-          required: true
+      required: false
