@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "brainmax-canvas",
+      "displayName": "BrainMax",
+      "description": "Interactive dashboard for the BrainMax concept-mastery quiz: shows detected domains, accepts freeform answers, tracks live quiz progress and running score, and displays the final competency report. Opening this Canvas does not populate it. After opening, invoke set_domains before responding in chat; then drive it via start_quiz / set_question / record_score / complete_domain / show_report.",
+      "actions": [
+        {
+          "name": "set_domains",
+          "description": "MANDATORY immediately after opening BrainMax: render the detected-domain selection screen before sending the domain list in chat. Opening the Canvas alone does not populate it. Only include domains that were actually detected.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["domains"],
+            "properties": {
+              "domains": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "name"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Skill slug, e.g. 'api-design'"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Display name, e.g. 'API Design'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "show_domains",
+          "description": "Return to the domain selection screen using the domains already sent via set_domains (e.g. after a student finishes one domain and wants to pick another)."
+        },
+        {
+          "name": "start_quiz",
+          "description": "MANDATORY before presenting question 1 in chat: atomically start the selected quiz and display the exact first question. Wait for success before sending the same question in chat.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["domainId", "domainName", "total", "firstQuestion"],
+            "properties": {
+              "domainId": { "type": "string" },
+              "domainName": { "type": "string" },
+              "total": {
+                "type": "number",
+                "description": "Total questions in this quiz, typically 5."
+              },
+              "firstQuestion": {
+                "type": "object",
+                "required": ["index", "total", "prompt", "type"],
+                "properties": {
+                  "index": {
+                    "type": "number",
+                    "description": "Must be 1."
+                  },
+                  "total": {
+                    "type": "number",
+                    "description": "Must match the quiz total."
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": ["Explain", "Predict", "Refactor", "Debug"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "set_question",
+          "description": "MANDATORY before presenting each question in chat: show the exact same current question in the Canvas and wait for this action to succeed.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["index", "total", "prompt", "type"],
+            "properties": {
+              "index": {
+                "type": "number",
+                "description": "1-based question number."
+              },
+              "total": { "type": "number" },
+              "prompt": {
+                "type": "string",
+                "description": "The question text, grounded in the student's code."
+              },
+              "type": {
+                "type": "string",
+                "enum": ["Explain", "Predict", "Refactor", "Debug"]
+              }
+            }
+          }
+        },
+        {
+          "name": "record_score",
+          "description": "Reveal the score for the question just answered (0-3 rubric) with a one-sentence explanation. For every non-final question, immediately follow this successful action with set_question for the next question before responding in chat. For the final question, follow with complete_domain.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["index", "score", "feedback"],
+            "properties": {
+              "index": { "type": "number" },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "feedback": {
+                "type": "string",
+                "description": "One-sentence explanation of the score."
+              }
+            }
+          }
+        },
+        {
+          "name": "complete_domain",
+          "description": "MANDATORY after the final question: show the domain summary with non-empty strongestArea and gap analysis before presenting the summary in chat.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["domainId", "domainName", "total", "max", "strongestArea", "gap"],
+            "properties": {
+              "domainId": { "type": "string" },
+              "domainName": { "type": "string" },
+              "total": {
+                "type": "number",
+                "description": "Total points earned."
+              },
+              "max": {
+                "type": "number",
+                "description": "Max possible points."
+              },
+              "strongestArea": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gap": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "show_report",
+          "description": "MANDATORY after the student says 'compile report': display the complete competency report before presenting the same report in chat. Recorded Canvas scores are authoritative.",
+          "inputSchema": {
+            "type": "object",
+            "required": ["strongestAreas", "priorityAreas", "recommendations", "nextChallenge"],
+            "properties": {
+              "strongestAreas": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "priorityAreas": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "concepts"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "concepts": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              },
+              "recommendations": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "nextChallenge": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
